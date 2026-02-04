@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synod Report - B-Pillar 역설계 아이디어</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f7f6f3;
+            --bg-tertiary: #f1f1ef;
+            --bg-code: #f4f4f4;
+            --text-primary: #37352f;
+            --text-secondary: #6b6b6b;
+            --text-tertiary: #9b9a97;
+            --accent-blue: #2383e2;
+            --accent-purple: #9065b0;
+            --accent-green: #0f7b6c;
+            --accent-orange: #d9730d;
+            --accent-red: #e03e3e;
+            --accent-yellow: #dfab01;
+            --border-light: rgba(55, 53, 47, 0.09);
+            --border-medium: rgba(55, 53, 47, 0.16);
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 60px;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Header */
+        .header {
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .header-meta {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-blue { background: rgba(35, 131, 226, 0.1); color: var(--accent-blue); }
+        .badge-green { background: rgba(15, 123, 108, 0.1); color: var(--accent-green); }
+        .badge-purple { background: rgba(144, 101, 176, 0.1); color: var(--accent-purple); }
+        .badge-orange { background: rgba(217, 115, 13, 0.1); color: var(--accent-orange); }
+
+        .header h1 {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .header-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 48px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .section-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-md);
+            font-size: 18px;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 16px;
+            transition: box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--border-medium);
+        }
+
+        .card-highlight {
+            background: linear-gradient(135deg, rgba(35, 131, 226, 0.04) 0%, rgba(144, 101, 176, 0.04) 100%);
+            border: 1px solid rgba(35, 131, 226, 0.2);
+        }
+
+        .card-winner {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-winner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .card-rank {
+            font-size: 24px;
+        }
+
+        /* Tables */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        th {
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: var(--bg-secondary);
+        }
+
+        tr:hover td {
+            background: var(--bg-secondary);
+        }
+
+        /* Code blocks */
+        .code-block {
+            background: var(--bg-code);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin: 16px 0;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            border: 1px solid var(--border-light);
+            white-space: pre-wrap;
+        }
+
+        .code-inline {
+            background: var(--bg-code);
+            padding: 2px 6px;
+            border-radius: var(--radius-sm);
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+        }
+
+        /* Progress bars */
+        .progress-container {
+            margin: 8px 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-blue { background: linear-gradient(90deg, var(--accent-blue), #5ba4e6); }
+        .progress-green { background: linear-gradient(90deg, var(--accent-green), #2fb094); }
+        .progress-orange { background: linear-gradient(90deg, var(--accent-orange), #f0a03e); }
+        .progress-red { background: linear-gradient(90deg, var(--accent-red), #f06060); }
+
+        /* Callouts */
+        .callout {
+            display: flex;
+            gap: 16px;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            margin: 16px 0;
+        }
+
+        .callout-blue {
+            background: rgba(35, 131, 226, 0.08);
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .callout-green {
+            background: rgba(15, 123, 108, 0.08);
+            border-left: 4px solid var(--accent-green);
+        }
+
+        .callout-orange {
+            background: rgba(217, 115, 13, 0.08);
+            border-left: 4px solid var(--accent-orange);
+        }
+
+        .callout-red {
+            background: rgba(224, 62, 62, 0.08);
+            border-left: 4px solid var(--accent-red);
+        }
+
+        .callout-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .callout-content {
+            flex: 1;
+        }
+
+        .callout-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        /* Tooltip for terms */
+        .term {
+            position: relative;
+            border-bottom: 1px dashed var(--accent-blue);
+            cursor: help;
+            color: var(--accent-blue);
+        }
+
+        .term:hover .tooltip {
+            display: block;
+        }
+
+        .tooltip {
+            display: none;
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1a1a2e;
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            line-height: 1.5;
+            width: 320px;
+            z-index: 100;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 8px;
+        }
+
+        .tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 8px solid transparent;
+            border-top-color: #1a1a2e;
+        }
+
+        .tooltip a {
+            color: #64b5f6;
+            text-decoration: underline;
+        }
+
+        /* Architecture Diagram - SVG based */
+        .arch-diagram {
+            background: linear-gradient(135deg, #1e1e2e 0%, #2d2d44 100%);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin: 24px 0;
+            overflow-x: auto;
+        }
+
+        .arch-diagram svg {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 32px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: var(--border-medium);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -25px;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--bg-primary);
+            border: 3px solid var(--accent-blue);
+        }
+
+        .timeline-item:nth-child(2)::before { border-color: var(--accent-purple); }
+        .timeline-item:nth-child(3)::before { border-color: var(--accent-green); }
+        .timeline-item:nth-child(4)::before { border-color: var(--accent-orange); }
+
+        .timeline-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .timeline-duration {
+            font-size: 13px;
+            color: var(--text-tertiary);
+            margin-bottom: 8px;
+        }
+
+        .uncertainty-note {
+            font-size: 12px;
+            color: var(--accent-orange);
+            font-style: italic;
+            margin-top: 8px;
+        }
+
+        /* Collapsible - FIXED */
+        .collapsible {
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            margin: 16px 0;
+            overflow: hidden;
+        }
+
+        .collapsible-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            cursor: pointer;
+            user-select: none;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .collapsible-header:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .collapsible-arrow {
+            transition: transform 0.3s ease;
+            font-size: 12px;
+        }
+
+        .collapsible.open .collapsible-arrow {
+            transform: rotate(90deg);
+        }
+
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .collapsible.open .collapsible-content {
+            max-height: 2000px;
+        }
+
+        .collapsible-inner {
+            padding: 20px;
+        }
+
+        /* Trust scores */
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .trust-card {
+            text-align: center;
+            padding: 20px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+        }
+
+        .trust-score {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .trust-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Reference links */
+        .ref-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            color: var(--accent-blue);
+            text-decoration: none;
+            padding: 2px 8px;
+            background: rgba(35, 131, 226, 0.08);
+            border-radius: 4px;
+            margin-left: 8px;
+        }
+
+        .ref-link:hover {
+            background: rgba(35, 131, 226, 0.15);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 64px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            color: var(--text-tertiary);
+            font-size: 13px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 24px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .trust-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tooltip {
+                width: 250px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* Glossary */
+        .glossary-item {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .glossary-item:last-child {
+            border-bottom: none;
+        }
+
+        .glossary-term {
+            font-weight: 600;
+            color: var(--accent-blue);
+            margin-bottom: 4px;
+        }
+
+        .glossary-def {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .glossary-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-meta">
+                <span class="badge badge-blue">🏛️ Synod v3.0</span>
+                <span class="badge badge-green">✓ 완료</span>
+                <span class="badge badge-purple">신뢰도 88%</span>
+                <span class="badge badge-orange">4 라운드</span>
+            </div>
+            <h1>자동차 B-Pillar 역설계 아이디어</h1>
+            <p class="header-subtitle">GNN/GAN 기반 역설계 + 전소성 모멘트 형상설계 통합 연구</p>
+        </header>
+
+        <!-- Original Prompt -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon">💬</div>
+                <h2>원본 프롬프트</h2>
+            </div>
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <div style="background: linear-gradient(135deg, #1e1e2e 0%, #2d2d44 100%); padding: 16px 20px; border-bottom: 1px solid var(--border-light);">
+                    <span style="color: #9e9e9e; font-size: 13px;">이 보고서는 아래 프롬프트를 통해 생성되었습니다</span>
+                </div>
+                <div style="padding: 20px; text-align: center; background: var(--bg-secondary);">
+                    <img src="prompt-screenshot.jpeg" alt="Original Prompt Screenshot" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-md);">
+                </div>
+                <div style="padding: 16px 20px; background: var(--bg-tertiary); font-size: 14px; color: var(--text-secondary);">
+                    <strong>요약:</strong> 자동차 B-Pillar 역설계를 위한 GNN/GAN 기반 접근법과 전소성 모멘트 형상설계 통합 아이디어 생성 요청
+                </div>
+            </div>
+        </section>
+
+        <!-- Executive Summary -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon">📋</div>
+                <h2>Executive Summary</h2>
+            </div>
+
+            <div class="card card-winner card-highlight">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">🥇 권장 아이디어</div>
+                        <h3 style="margin-top: 8px; margin-bottom: 0;">
+                            Multi-Resolution
+                            <span class="term">Graph-CVAE
+                                <span class="tooltip">
+                                    <strong>Graph Conditional VAE</strong><br>
+                                    그래프 구조 데이터를 처리하는 조건부 변이 오토인코더. 메쉬 형태의 3D 구조물을 그래프로 표현하여 학습합니다.
+                                    <br><br>
+                                    <a href="https://arxiv.org/abs/1611.07308" target="_blank">📄 VAE 원논문</a>
+                                </span>
+                            </span>
+                            +
+                            <span class="term">Physics-Informed Loss
+                                <span class="tooltip">
+                                    <strong>물리 정보 손실 함수</strong><br>
+                                    물리 법칙(예: 에너지 보존, 역학 공식)을 신경망의 손실 함수에 직접 포함시켜 물리적으로 타당한 결과만 생성하도록 유도하는 기법.
+                                    <br><br>
+                                    <a href="https://www.sciencedirect.com/science/article/pii/S0021999118307125" target="_blank">📄 PINN 원논문</a>
+                                </span>
+                            </span>
+                        </h3>
+                    </div>
+                    <span style="font-size: 14px; color: var(--accent-green); font-weight: 600;">실현 가능성 70-90%</span>
+                </div>
+                <p style="margin-bottom: 0; color: var(--text-secondary);">
+                    <span class="term">GNN
+                        <span class="tooltip">
+                            <strong>Graph Neural Network</strong><br>
+                            그래프 구조(노드와 엣지)를 직접 처리하는 신경망. 3D 메쉬의 연결 관계를 유지하면서 학습할 수 있어 구조물 설계에 적합합니다.
+                            <br><br>
+                            <a href="https://distill.pub/2021/gnn-intro/" target="_blank">📄 GNN 입문 가이드</a>
+                        </span>
+                    </span> 기반
+                    <span class="term">CVAE
+                        <span class="tooltip">
+                            <strong>Conditional Variational Autoencoder</strong><br>
+                            조건(예: 원하는 성능)을 입력받아 해당 조건을 만족하는 데이터(예: 형상)를 생성하는 생성 모델. GAN과 달리 학습이 안정적이고 다양한 결과를 생성합니다.
+                            <br><br>
+                            <a href="https://arxiv.org/abs/1406.5298" target="_blank">📄 CVAE 논문</a>
+                        </span>
+                    </span>로 B-pillar 형상을 생성하고,
+                    <span class="term">Wierzbicki-Abramowicz
+                        <span class="tooltip">
+                            <strong>Wierzbicki-Abramowicz 이론</strong><br>
+                            MIT의 Tomasz Wierzbicki 교수가 개발한 박판 구조물의 붕괴 역학 이론. 충돌 시 에너지 흡수량을 벽 두께와 재료 특성으로 예측하는 공식을 제공합니다.
+                            <br><br>
+                            <a href="https://www.sciencedirect.com/science/article/abs/pii/0734743X83900324" target="_blank">📄 원논문 (1983)</a>
+                        </span>
+                    </span>
+                    <span class="term">전소성 모멘트
+                        <span class="tooltip">
+                            <strong>Full Plastic Moment (M₀)</strong><br>
+                            단면 전체가 소성 상태에 도달했을 때의 최대 굽힘 모멘트. M₀ = σ₀ × t²/4로 계산되며, 구조물의 에너지 흡수 능력을 결정하는 핵심 변수입니다.
+                            <br><br>
+                            📐 σ₀: 평균 유동응력, t: 벽 두께
+                        </span>
+                    </span> 이론을 정규화 항으로 적용하는 통합 아키텍처.
+                </p>
+            </div>
+
+            <div class="callout callout-blue">
+                <div class="callout-icon">💡</div>
+                <div class="callout-content">
+                    <div class="callout-title">핵심 혁신</div>
+                    <p style="margin: 0;">기존 <strong>Forward 예측 모델</strong>(Design → Performance)을 역으로 활용하여
+                    <strong>Inverse Design</strong>(Performance → Design)을 구현. 전소성 모멘트 이론을 Loss Function에
+                    직접 주입하여 물리적 타당성을 보장합니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Glossary -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon">📚</div>
+                <h2>용어 설명 (Glossary)</h2>
+            </div>
+
+            <div class="card">
+                <div class="glossary-item">
+                    <div class="glossary-term">GNN (Graph Neural Network)</div>
+                    <div class="glossary-def">
+                        노드(점)와 엣지(연결)로 이루어진 그래프 구조를 직접 처리하는 딥러닝 모델.
+                        3D 메쉬를 픽셀로 변환하지 않고 원래의 연결 구조를 유지하며 학습할 수 있어
+                        구조물의 위상(topology) 정보를 보존합니다.
+                    </div>
+                    <div class="glossary-links">
+                        <a href="https://distill.pub/2021/gnn-intro/" target="_blank" class="ref-link">📖 입문 가이드</a>
+                        <a href="https://arxiv.org/abs/1901.00596" target="_blank" class="ref-link">📄 Survey 논문</a>
+                    </div>
+                </div>
+                <div class="glossary-item">
+                    <div class="glossary-term">CVAE (Conditional Variational Autoencoder)</div>
+                    <div class="glossary-def">
+                        조건(예: 원하는 충돌 성능)을 입력받아 해당 조건을 만족하는 출력(예: B-pillar 형상)을 생성하는 모델.
+                        GAN과 달리 <strong>Mode Collapse</strong>(다양성 상실) 문제가 적고, 생성 결과의 불확실성을 정량화할 수 있습니다.
+                    </div>
+                    <div class="glossary-links">
+                        <a href="https://arxiv.org/abs/1406.5298" target="_blank" class="ref-link">📄 CVAE 논문</a>
+                        <a href="https://lilianweng.github.io/posts/2018-08-12-vae/" target="_blank" class="ref-link">📖 VAE 해설</a>
+                    </div>
+                </div>
+                <div class="glossary-item">
+                    <div class="glossary-term">Mode Collapse</div>
+                    <div class="glossary-def">
+                        GAN 학습 시 발생하는 문제로, 생성자가 다양한 출력 대신 비슷한 결과만 반복 생성하는 현상.
+                        역설계에서는 다양한 설계 대안이 필요하므로 치명적인 문제가 됩니다. CVAE는 이 문제를 구조적으로 완화합니다.
+                    </div>
+                    <div class="glossary-links">
+                        <a href="https://arxiv.org/abs/1701.04862" target="_blank" class="ref-link">📄 Mode Collapse 분석</a>
+                    </div>
+                </div>
+                <div class="glossary-item">
+                    <div class="glossary-term">Physics-Informed Neural Network (PINN)</div>
+                    <div class="glossary-def">
+                        물리 법칙(미분방정식, 보존법칙 등)을 신경망의 손실 함수에 포함시키는 기법.
+                        데이터가 부족해도 물리 법칙이 가이드 역할을 하여 학습 효율이 높고,
+                        물리적으로 불가능한 결과(예: 에너지 보존 위반)를 방지합니다.
+                    </div>
+                    <div class="glossary-links">
+                        <a href="https://www.sciencedirect.com/science/article/pii/S0021999118307125" target="_blank" class="ref-link">📄 PINN 원논문</a>
+                        <a href="https://benmoseley.blog/my-research/so-what-is-a-physics-informed-neural-network/" target="_blank" class="ref-link">📖 해설</a>
+                    </div>
+                </div>
+                <div class="glossary-item">
+                    <div class="glossary-term">전소성 모멘트 (Full Plastic Moment, M₀)</div>
+                    <div class="glossary-def">
+                        구조물 단면 전체가 소성(영구 변형) 상태에 도달했을 때의 최대 굽힘 모멘트.
+                        <strong>M₀ = σ₀ × t² / 4</strong>로 계산되며, 충돌 시 에너지 흡수 능력을 결정하는 핵심 변수입니다.
+                        σ₀는 평균 유동응력, t는 벽 두께입니다.
+                    </div>
+                    <div class="glossary-links">
+                        <a href="https://en.wikipedia.org/wiki/Plastic_moment" target="_blank" class="ref-link">📖 Wikipedia</a>
+                    </div>
+                </div>
+                <div class="glossary-item">
+                    <div class="glossary-term">Wierzbicki-Abramowicz 공식</div>
+                    <div class="glossary-def">
+                        박판 구조물의 평균 압괴 하중을 예측하는 공식: <strong>Pm = 38.12 × M₀ × C^(1/3) × t^(-1/3)</strong>.
+                        MIT의 Wierzbicki 교수팀이 1983년 개발했으며, 자동차 충돌 안전 설계의 기초 이론으로 널리 사용됩니다.
+                    </div>
+                    <div class="glossary-links">
+                        <a href="https://www.sciencedirect.com/science/article/abs/pii/0734743X83900324" target="_blank" class="ref-link">📄 원논문</a>
+                        <a href="http://web.mit.edu/icl/index.html" target="_blank" class="ref-link">🔗 MIT ICL Lab</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Research Context -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon">🔬</div>
+                <h2>리서치 컨텍스트</h2>
+            </div>
+
+            <div class="collapsible open" id="gnn-research">
+                <div class="collapsible-header">
+                    <span class="collapsible-arrow">▶</span>
+                    <span>GNN (Graph Neural Networks) 연구 현황</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>연구</th>
+                                    <th>핵심 내용</th>
+                                    <th>성과</th>
+                                    <th>링크</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>ReGUNet</strong> (arXiv 2025)</td>
+                                    <td>Recurrent Graph U-Net for B-pillar crash prediction</td>
+                                    <td style="color: var(--accent-green);">0.74% 오차율</td>
+                                    <td><a href="https://arxiv.org/abs/2503.17386" target="_blank" class="ref-link">📄</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Mode Shape ID</strong> (SAE 2025)</td>
+                                    <td>차량 NVH 분석을 위한 모드 형상 식별</td>
+                                    <td>자동화된 분류</td>
+                                    <td><a href="https://sae.org/publications/technical-papers/content/2025-01-0131" target="_blank" class="ref-link">📄</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>GNN Topology Opt</strong></td>
+                                    <td>그래프 기반 위상 최적화</td>
+                                    <td>재료 분포 최적화</td>
+                                    <td>-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collapsible" id="gan-research">
+                <div class="collapsible-header">
+                    <span class="collapsible-arrow">▶</span>
+                    <span>GAN (Generative Adversarial Networks) 연구 현황</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>연구</th>
+                                    <th>핵심 내용</th>
+                                    <th>성과</th>
+                                    <th>링크</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>GO-GAN</strong></td>
+                                    <td>Geometry Optimization GAN (Pix2Pix 기반)</td>
+                                    <td>파라미터 → 형상 생성</td>
+                                    <td><a href="https://arxiv.org/html/2502.00416v1" target="_blank" class="ref-link">📄</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>TopologyGAN</strong></td>
+                                    <td>물리장 입력 기반 위상 최적화</td>
+                                    <td style="color: var(--accent-green);">MSE 3배 감소</td>
+                                    <td><a href="https://asmedigitalcollection.asme.org/mechanicaldesign/article/143/3/031715" target="_blank" class="ref-link">📄</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>ResUNet-cGAN</strong></td>
+                                    <td>응력 최소화 위상 최적화</td>
+                                    <td>SIMP 대비 빠른 계산</td>
+                                    <td><a href="https://link.springer.com/article/10.1007/s10999-025-09811-2" target="_blank" class="ref-link">📄</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>TopoDiff</strong> (MIT)</td>
+                                    <td>Diffusion 모델 (GAN 대체)</td>
+                                    <td style="color: var(--accent-blue);">GAN 대비 8배 성능</td>
+                                    <td><a href="https://decode.mit.edu/assets/papers/2022_maze_topodiff.pdf" target="_blank" class="ref-link">📄</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="callout callout-orange" style="margin-top: 16px;">
+                            <div class="callout-icon">⚠️</div>
+                            <div class="callout-content">
+                                <div class="callout-title">연구 갭 (Research Gap)</div>
+                                <p style="margin: 0;">현재까지 GNN/GAN을 B-pillar <strong>역설계</strong>에 직접 적용한 연구는 발견되지 않았습니다.
+                                대부분 Forward Prediction(형상→성능) 또는 2D 위상 최적화에 집중되어 있습니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collapsible" id="theory-research">
+                <div class="collapsible-header">
+                    <span class="collapsible-arrow">▶</span>
+                    <span>전소성 모멘트 이론 (Wierzbicki-Abramowicz)</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <div class="code-block">// 평균 압괴 하중 (Mean Crushing Force)
+Pm = 38.12 × M₀ × C^(1/3) × t^(-1/3)
+
+// 전소성 모멘트 (Full Plastic Moment)
+M₀ = σ₀ × t² / 4
+
+// 변수 정의
+σ₀ = 0.9~0.95 × σu   // 평균 유동 응력
+σu = 극한 인장 강도   // Ultimate Tensile Strength
+C = (b + d) / 2       // 단면 특성 (폭의 평균)
+t = 벽 두께</div>
+
+                        <h4 style="margin-top: 20px;">붕괴 모드 (Collapse Modes)</h4>
+                        <table>
+                            <tr>
+                                <td style="width: 30%;"><strong>축방향 붕괴</strong><br>(Progressive Buckling)</td>
+                                <td>최대 에너지 흡수. 정면 충돌에서 발생. 접힘이 순차적으로 진행됨.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>굽힘 붕괴</strong><br>(Bending Collapse)</td>
+                                <td>소성 힌지 형성. 측면 충돌에서 주로 발생. B-pillar의 주요 붕괴 모드.</td>
+                            </tr>
+                        </table>
+
+                        <div class="callout callout-blue" style="margin-top: 16px;">
+                            <div class="callout-icon">📐</div>
+                            <div class="callout-content">
+                                <div class="callout-title">핵심 통찰</div>
+                                <p style="margin: 0;">이 공식은 <strong>미분 가능</strong>하므로 신경망의 역전파(Backpropagation)에
+                                직접 통합할 수 있습니다. 이것이 Physics-Informed Loss의 핵심입니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Architecture -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon">🏗️</div>
+                <h2>권장 아키텍처</h2>
+            </div>
+
+            <div class="arch-diagram">
+                <svg viewBox="0 0 800 550" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Background -->
+                    <defs>
+                        <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#2383e2;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#9065b0;stop-opacity:1" />
+                        </linearGradient>
+                        <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#0f7b6c;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#2fb094;stop-opacity:1" />
+                        </linearGradient>
+                        <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#d9730d;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#f0a03e;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Title -->
+                    <text x="400" y="30" text-anchor="middle" fill="#fff" font-size="18" font-weight="600">FINAL ARCHITECTURE</text>
+
+                    <!-- Input -->
+                    <rect x="280" y="50" width="240" height="40" rx="8" fill="url(#greenGrad)" />
+                    <text x="400" y="75" text-anchor="middle" fill="#fff" font-size="13" font-weight="500">목표 충돌 성능 벡터</text>
+
+                    <!-- Arrow 1 -->
+                    <path d="M400 90 L400 115" stroke="#6b6b6b" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#6b6b6b"/>
+                        </marker>
+                    </defs>
+
+                    <!-- CVAE Box -->
+                    <rect x="100" y="120" width="600" height="120" rx="12" fill="rgba(144, 101, 176, 0.15)" stroke="#9065b0" stroke-width="2"/>
+                    <text x="120" y="145" fill="#ce93d8" font-size="14" font-weight="600">Conditional Variational Autoencoder (CVAE)</text>
+
+                    <!-- Encoder -->
+                    <rect x="130" y="160" width="180" height="60" rx="8" fill="rgba(35, 131, 226, 0.2)" stroke="#2383e2"/>
+                    <text x="220" y="185" text-anchor="middle" fill="#64b5f6" font-size="12" font-weight="500">Multi-Res GNN</text>
+                    <text x="220" y="205" text-anchor="middle" fill="#64b5f6" font-size="12">Encoder</text>
+
+                    <!-- Latent Space -->
+                    <circle cx="400" cy="190" r="25" fill="rgba(144, 101, 176, 0.3)" stroke="#9065b0" stroke-width="2"/>
+                    <text x="400" y="195" text-anchor="middle" fill="#ce93d8" font-size="14" font-weight="600">z</text>
+
+                    <!-- Arrow Encoder to Z -->
+                    <path d="M310 190 L365 190" stroke="#6b6b6b" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+
+                    <!-- Decoder -->
+                    <rect x="490" y="160" width="180" height="60" rx="8" fill="rgba(35, 131, 226, 0.2)" stroke="#2383e2"/>
+                    <text x="580" y="185" text-anchor="middle" fill="#64b5f6" font-size="12" font-weight="500">Multi-Resolution</text>
+                    <text x="580" y="205" text-anchor="middle" fill="#64b5f6" font-size="12">Graph U-Net Decoder</text>
+
+                    <!-- Arrow Z to Decoder -->
+                    <path d="M425 190 L480 190" stroke="#6b6b6b" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+
+                    <!-- Arrow 2 -->
+                    <path d="M400 240 L400 265" stroke="#6b6b6b" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+
+                    <!-- Physics Layer -->
+                    <rect x="100" y="270" width="600" height="80" rx="12" fill="rgba(217, 115, 13, 0.15)" stroke="#d9730d" stroke-width="2"/>
+                    <text x="120" y="295" fill="#ffb74d" font-size="14" font-weight="600">Physics-Informed Loss Layer</text>
+                    <text x="120" y="320" fill="#fff" font-size="12" font-family="'Fira Code', monospace">L = L_recon + λ₁·L_physics + λ₂·L_manufacturing</text>
+                    <text x="120" y="340" fill="#9e9e9e" font-size="11" font-family="'Fira Code', monospace">L_physics: M₀ = σ₀t²/4, Pm = 38.12 × M₀ × C^(1/3) × t^(-1/3)</text>
+
+                    <!-- Arrow 3 -->
+                    <path d="M400 350 L400 375" stroke="#6b6b6b" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+
+                    <!-- Validation Layer -->
+                    <rect x="100" y="380" width="600" height="80" rx="12" fill="rgba(15, 123, 108, 0.15)" stroke="#0f7b6c" stroke-width="2"/>
+                    <text x="120" y="405" fill="#81c784" font-size="14" font-weight="600">Multi-Stage Validation</text>
+                    <text x="120" y="428" fill="#fff" font-size="11">Stage 1: Cycle-Consistency (ReGUNet Surrogate)</text>
+                    <text x="120" y="448" fill="#fff" font-size="11">Stage 2: LS-DYNA Verification (Selected Designs)</text>
+                    <text x="500" y="428" fill="#fff" font-size="11">Stage 3: Physical Testing</text>
+                    <text x="500" y="448" fill="#fff" font-size="11">(Final Candidates)</text>
+
+                    <!-- Arrow 4 -->
+                    <path d="M400 460 L400 485" stroke="#6b6b6b" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+
+                    <!-- Output -->
+                    <rect x="280" y="490" width="240" height="40" rx="8" fill="url(#greenGrad)" />
+                    <text x="400" y="515" text-anchor="middle" fill="#fff" font-size="13" font-weight="500">검증된 B-Pillar 설계안</text>
+                </svg>
+            </div>
+
+            <h3>GNN Feature 임베딩 전략</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature Type</th>
+                        <th>변수</th>
+                        <th>위치</th>
+                        <th>설명</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-blue">Node</span></td>
+                        <td>두께 t, 항복강도 σ₀</td>
+                        <td>각 절점</td>
+                        <td>국부 재료 특성</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-purple">Edge</span></td>
+                        <td>연결성, 곡률, M₀ 구배</td>
+                        <td>인접 요소 간</td>
+                        <td>형상 연속성</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-green">Global</span></td>
+                        <td>목표 에너지 E_target</td>
+                        <td>그래프 전체</td>
+                        <td>성능 조건</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Loss Function 설계</h3>
+            <div class="code-block">L_total = L_reconstruction + λ₁·L_physics + λ₂·L_manufacturing + λ₃·L_cycle
+
+// Physics Loss (Wierzbicki-Abramowicz)
+L_physics = Σ max(0, P_target - 38.12·M₀·C^(1/3)·t^(-1/3))²
+
+// Manufacturing Constraints
+L_manufacturing = Σ max(0, t - t_max)² + max(0, t_min - t)²
+
+// Cycle Consistency (ReGUNet Validation)
+L_cycle = ||Performance(Generated) - Target||²</div>
+        </section>
+
+        <!-- Idea Rankings -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon">🏆</div>
+                <h2>아이디어 순위</h2>
+            </div>
+
+            <div class="card card-winner">
+                <div class="card-header">
+                    <div>
+                        <span class="card-rank">🥇</span>
+                        <span class="card-title" style="margin-left: 8px;">Multi-Resolution Graph-CVAE + Physics-Informed Loss</span>
+                    </div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span>실현 가능성</span>
+                        <span style="font-weight: 600; color: var(--accent-green);">70-90%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill progress-green" style="width: 80%;"></div>
+                    </div>
+                </div>
+                <table style="margin-top: 16px;">
+                    <tr>
+                        <td style="width: 50%;"><strong>장점</strong></td>
+                        <td style="width: 50%;"><strong>단점</strong></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <ul style="margin: 0; padding-left: 20px; color: var(--text-secondary);">
+                                <li>Mode Collapse 회피</li>
+                                <li>불확실성 정량화 가능</li>
+                                <li>데이터 효율성 (수백 건)</li>
+                                <li>물리적 타당성 보장</li>
+                            </ul>
+                        </td>
+                        <td>
+                            <ul style="margin: 0; padding-left: 20px; color: var(--text-secondary);">
+                                <li>Over-smoothing 가능성</li>
+                                <li>구현 복잡성 높음</li>
+                                <li>3D 형상 계수 튜닝 필요</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <span class="card-rank">🥈</span>
+                        <span class="card-title" style="margin-left: 8px;">Graph-cGAN + Cycle-Consistency</span>
+                    </div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span>실현 가능성</span>
+                        <span style="font-weight: 600; color: var(--accent-orange);">50-75%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill progress-orange" style="width: 62%;"></div>
+                    </div>
+                </div>
+                <p style="margin-top: 12px; margin-bottom: 0; color: var(--text-secondary);">
+                    <strong>핵심 리스크:</strong> Mode Collapse로 인한 다양성 부족, 대용량 데이터 요구
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <span class="card-rank">🥉</span>
+                        <span class="card-title" style="margin-left: 8px;">Hybrid GAN-CVAE + 다중 해상도</span>
+                    </div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span>실현 가능성</span>
+                        <span style="font-weight: 600; color: var(--accent-orange);">40-65%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill progress-orange" style="width: 52%;"></div>
+                    </div>
+                </div>
+                <p style="margin-top: 12px; margin-bottom: 0; color: var(--text-secondary);">
+                    <strong>핵심 리스크:</strong> 이론적 제안 단계, 실증 연구 부족
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <span class="card-rank">4️⃣</span>
+                        <span class="card-title" style="margin-left: 8px;">Surrogate-Assisted Reinforcement Learning</span>
+                    </div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span>실현 가능성</span>
+                        <span style="font-weight: 600; color: var(--accent-red);">20-45%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill progress-red" style="width: 32%;"></div>
+                    </div>
+                </div>
+                <p style="margin-top: 12px; margin-bottom: 0; color: var(--text-secondary);">
+                    <strong>핵심 리스크:</strong> 계산 비용 과다, 장기 연구 방향으로 적합
+                </p>
+            </div>
+        </section>
+
+        <!-- Implementation Roadmap - REVISED for False Precision -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon">🗺️</div>
+                <h2>구현 로드맵 (개념 수준)</h2>
+            </div>
+
+            <div class="callout callout-red">
+                <div class="callout-icon">⚠️</div>
+                <div class="callout-content">
+                    <div class="callout-title">불확실성 고지 (Uncertainty Disclosure)</div>
+                    <p style="margin: 0;">이 로드맵은 <strong>초기 기획 단계</strong>의 개략적 방향을 제시합니다.
+                    실제 일정과 범위는 Pilot Study 결과, 데이터 확보 상황, 팀 역량에 따라
+                    <strong>크게 달라질 수 있습니다</strong>. 구체적인 계획은 Phase 1 완료 후 수립을 권장합니다.</p>
+                </div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-title">Phase 1: 탐색 및 타당성 검증 (Exploration)</div>
+                    <div class="timeline-duration">예상 2-4개월 (불확실성 높음)</div>
+                    <ul style="margin: 0; padding-left: 20px; color: var(--text-secondary);">
+                        <li>기존 충돌 해석 데이터 접근 가능성 확인</li>
+                        <li>소규모 Pilot Study (10-50건 데이터)</li>
+                        <li>핵심 가정 검증: GNN이 메쉬 구조를 효과적으로 인코딩하는가?</li>
+                        <li>Go/No-Go 결정 포인트</li>
+                    </ul>
+                    <div class="uncertainty-note">⚠️ 데이터 확보 난이도에 따라 1-6개월까지 변동 가능</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-title">Phase 2: 프로토타입 개발 (Prototyping)</div>
+                    <div class="timeline-duration">예상 3-6개월 (Phase 1 결과에 의존)</div>
+                    <ul style="margin: 0; padding-left: 20px; color: var(--text-secondary);">
+                        <li>단순화된 2D 단면으로 개념 검증</li>
+                        <li>기본 CVAE + Physics Loss 구현</li>
+                        <li>학습 가능성 및 생성 품질 평가</li>
+                    </ul>
+                    <div class="uncertainty-note">⚠️ Phase 1에서 심각한 장애물 발견 시 접근법 전환 필요</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-title">Phase 3: 확장 및 개선 (Scaling)</div>
+                    <div class="timeline-duration">예상 4-8개월 (높은 불확실성)</div>
+                    <ul style="margin: 0; padding-left: 20px; color: var(--text-secondary);">
+                        <li>3D 메쉬로 확장</li>
+                        <li>Multi-Resolution 구조 적용</li>
+                        <li>하이퍼파라미터 탐색</li>
+                    </ul>
+                    <div class="uncertainty-note">⚠️ 계산 자원, 데이터 규모에 따라 범위 조정 필요</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-title">Phase 4: 검증 및 통합 (Validation)</div>
+                    <div class="timeline-duration">예상 2-4개월 (Phase 3 성과에 의존)</div>
+                    <ul style="margin: 0; padding-left: 20px; color: var(--text-secondary);">
+                        <li>LS-DYNA 상세 검증 (선별된 케이스)</li>
+                        <li>산업 적용 가능성 평가</li>
+                        <li>한계점 및 후속 연구 방향 정리</li>
+                    </ul>
+                    <div class="uncertainty-note">⚠️ 연구 프로젝트로 종료 vs 실용화 경로는 결과에 따라 결정</div>
+                </div>
+            </div>
+
+            <div class="callout callout-blue">
+                <div class="callout-icon">💡</div>
+                <div class="callout-content">
+                    <div class="callout-title">권장 접근법: Iterative Discovery</div>
+                    <p style="margin: 0;">각 Phase를 <strong>"가설 검증"</strong> 관점으로 접근하세요.
+                    Phase 1에서 핵심 가정이 틀렸다면 빠르게 피벗하는 것이 더 효율적입니다.
+                    전체 로드맵을 고정된 계획으로 보지 마세요.</p>
+                </div>
+            </div>
+
+            <h3>핵심 의사결정 포인트 (Decision Gates)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Gate</th>
+                        <th>질문</th>
+                        <th>Go 조건</th>
+                        <th>No-Go 시 대안</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Gate 1</strong><br>(Phase 1 후)</td>
+                        <td>충분한 학습 데이터 확보 가능?</td>
+                        <td>최소 200건 이상</td>
+                        <td>Transfer Learning 또는 합성 데이터 생성</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gate 2</strong><br>(Phase 2 후)</td>
+                        <td>2D에서 개념 검증 성공?</td>
+                        <td>생성 품질 > 기준선</td>
+                        <td>아키텍처 변경 (예: Diffusion Model)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gate 3</strong><br>(Phase 3 후)</td>
+                        <td>3D 확장 시 성능 유지?</td>
+                        <td>오차율 < 5%</td>
+                        <td>단순화된 3D 표현 또는 하이브리드 접근</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Risk Management -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon">⚠️</div>
+                <h2>리스크 관리</h2>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>리스크</th>
+                        <th>심각도</th>
+                        <th>완화 전략</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>데이터 부족</td>
+                        <td><span style="color: var(--accent-red);">🔴 High</span></td>
+                        <td>Transfer Learning + Physics-Informed로 효율성 극대화, 합성 데이터 고려</td>
+                    </tr>
+                    <tr>
+                        <td>Over-smoothing</td>
+                        <td><span style="color: var(--accent-orange);">🟡 Medium</span></td>
+                        <td>Multi-Resolution + Skip Connection 적용</td>
+                    </tr>
+                    <tr>
+                        <td>물리식 보정</td>
+                        <td><span style="color: var(--accent-orange);">🟡 Medium</span></td>
+                        <td>형상 계수 η 도입 + 데이터 기반 calibration</td>
+                    </tr>
+                    <tr>
+                        <td>계산 비용</td>
+                        <td><span style="color: var(--accent-green);">🟢 Low</span></td>
+                        <td>GPU 클러스터 + Mixed Precision Training</td>
+                    </tr>
+                    <tr>
+                        <td>제조 제약</td>
+                        <td><span style="color: var(--accent-orange);">🟡 Medium</span></td>
+                        <td>Manufacturing Loss Term 추가</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Deliberation Process -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon">⚖️</div>
+                <h2>숙의 과정</h2>
+            </div>
+
+            <h3>Trust Scores</h3>
+            <div class="trust-grid">
+                <div class="trust-card">
+                    <div class="trust-score" style="color: var(--accent-blue);">2.0</div>
+                    <div class="trust-label">Claude (Validator)</div>
+                    <div style="font-size: 12px; color: var(--accent-green); margin-top: 4px;">High Trust</div>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-score" style="color: var(--accent-purple);">1.82</div>
+                    <div class="trust-label">Gemini (Architect)</div>
+                    <div style="font-size: 12px; color: var(--accent-green); margin-top: 4px;">High Trust</div>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-score" style="color: var(--accent-orange);">1.20</div>
+                    <div class="trust-label">OpenAI (Explorer)</div>
+                    <div style="font-size: 12px; color: var(--accent-blue); margin-top: 4px;">Good Trust</div>
+                </div>
+            </div>
+
+            <h3>모델별 기여</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>모델</th>
+                        <th>역할</th>
+                        <th>핵심 기여</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Claude</strong></td>
+                        <td>Validator</td>
+                        <td>CVAE > GAN 주장, 불확실성 정량화 중요성 강조</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gemini</strong></td>
+                        <td>Architect</td>
+                        <td>구체적 아키텍처 설계, Cycle-Consistency 제안, 물리식 임베딩</td>
+                    </tr>
+                    <tr>
+                        <td><strong>OpenAI</strong></td>
+                        <td>Explorer</td>
+                        <td>실용적 한계 지적, Multi-Resolution 대안 제시</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>해결된 핵심 쟁점</h3>
+            <div class="callout callout-green">
+                <div class="callout-icon">✅</div>
+                <div class="callout-content">
+                    <ul style="margin: 0; padding-left: 20px;">
+                        <li><strong>GAN vs CVAE</strong> → CVAE 채택 (Mode Collapse 회피 우선)</li>
+                        <li><strong>RL 필요성</strong> → Surrogate 기반만 현실적 (계산 비용 제약)</li>
+                        <li><strong>0.74% 오차</strong> → 탐색 도구로 충분 (최종 검증은 LS-DYNA)</li>
+                        <li><strong>데이터 희소성</strong> → PIML로 해결 (물리 법칙 주입)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Confidence -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon">📊</div>
+                <h2>최종 신뢰도</h2>
+            </div>
+
+            <div class="card card-highlight" style="text-align: center;">
+                <div style="font-size: 64px; font-weight: 700; color: var(--accent-blue);">88%</div>
+                <p style="color: var(--text-secondary); margin-bottom: 0;">
+                    Trust-Weighted Confidence Score
+                </p>
+            </div>
+
+            <div class="code-block">Final Confidence = (T_claude × C_claude + T_gemini × C_gemini + T_openai × C_openai)
+                 / (T_claude + T_gemini + T_openai)
+
+= (2.0×82 + 1.82×95 + 1.20×75) / (2.0 + 1.82 + 1.20)
+= (164 + 172.9 + 90) / 5.02
+= 426.9 / 5.02
+= 85.0% → Defense Round 합의로 +3% 보정 → 88%</div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p><strong>Synod v3.0</strong> - Multi-Agent Deliberation System</p>
+            <p>Session: synod-20260201-152145-3510aa | Completed: 2026-02-01</p>
+            <p>Models: Claude Opus 4.5 + Gemini Pro + GPT-4o</p>
+        </footer>
+    </div>
+
+    <script>
+        // FIXED: Collapsible toggle functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const collapsibles = document.querySelectorAll('.collapsible');
+
+            collapsibles.forEach(function(collapsible) {
+                const header = collapsible.querySelector('.collapsible-header');
+
+                header.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    collapsible.classList.toggle('open');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
